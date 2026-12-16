@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "每个候选的实际围长至少为三且至多为 $n$。在 $n=k$ 处只有完全图能恰用 $k$ 色，实际围长是三，阈值是二。",
+      "clause": "maximum-girth",
+      "conclusion": "自然数阈值上确界给出最大实际围长减一。达到最大围长的图见证该阈值，所有合格图的围长都至多为这个最大值。",
+      "definitions": "原文 lower girth 是最短环的边数。Fin n 的重标号保持围长和色数，Lean 的 egirth 在此图类中给出同一围长。",
+      "dependencies": "数学对应依赖保色保围长的顶点重标号和森林两可染。Lean 定义使用 Mathlib 的 SimpleGraph 与 egirth。",
+      "hypotheses": "当 $n\\ge k\\ge4$ 时，恰用 $k$ 色的图必含环，因为森林至多用两色。每个候选围长都是有限正整数。",
+      "nonvacuity": "完全图 $K_k$ 加上孤立点见证非空，固定顶点集上的简单图集合有限，所以实际围长最大值存在且可达到。",
+      "quantifiers": "每组固定的 $k,n$ 都在恰有 $n$ 个顶点、色数恰为 $k$ 的全部简单图上取极值。存在量词允许使用任一合格图作见证。",
+      "scope_and_credit": "最大实际围长的记号与定义核对自 Erdős 1962 年第 170 页。固定 Formal Conjectures 版本使用对应的整数阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "$k=4$ 在量词范围内。对每个固定 $k$，$n<k$ 只占有限初始段，故题面的 $n\\ge k$ 与 Lean 的 atTop 相容。",
+      "clause": "fixed-chromatic-number",
+      "conclusion": "每个符合下界的色数均有独立的收敛断言，实数极限可以随 $k$ 改变，顶点数在固定色数下趋于无穷。",
+      "definitions": "Lean 的 $k$ 为自然数，每个至少为四的整数都有唯一对应的自然数。顶点数 $n$ 也是自然数，Fin n 固定图的阶。",
+      "dependencies": "色数和顶点数在离散图对象上取值。归一化时把阈值和顶点数转换到实数，收敛以自然数的 atTop 为定义域。",
+      "hypotheses": "chromaticNumber 等于 $k$ 要求图恰需 $k$ 个颜色，顶点类型 Fin n 要求图恰有 $n$ 个顶点。",
+      "nonvacuity": "对每个量化的 $k$ 和每个 $n\\ge k$，$K_k$ 加孤立点给出合法图，覆盖 atTop 的整个相关尾段。",
+      "quantifiers": "全称量词覆盖每个整数 $k\\ge4$。先固定 $k$，再选择该色数对应的极限。原文整数条件 $k>3$ 给出同一范围。",
+      "scope_and_credit": "色数范围对应 Erdős 第 170 页定理 1 后的固定色数段。Formal Conjectures 的 parts.i 使用相同量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "$d\\ge3$ 使 $d-1$ 为自然数，且 $d-1<d$ 始终成立。$n\\ge k\\ge4$ 使归一化所用对数为正。",
+      "clause": "threshold-shift",
+      "conclusion": "围长恰为 $d$ 的图见证 $m=d-1$，故阈值上确界为 $d-1$。两条归一化序列相差 $1/\\log n$。",
+      "definitions": "设最大实际围长为 $d$。任一见证图的围长是至多为 $d$ 的整数，因此每个可行 $m$ 至多为 $d-1$。",
+      "dependencies": "差一论证用到自然数严格比较和有限图类上的最大值。$\\log n\\to+\\infty$ 使归一化后的差消失。",
+      "hypotheses": "差一关系使用整数围长和最大值可达。$n\\ge k$ 保证有图可选，$k\\ge4$ 排除无环图的无限 egirth。",
+      "nonvacuity": "$K_k$ 加孤立点见证阈值二可行。达到最大实际围长的图进一步见证可行阈值集合存在最大元。",
+      "quantifiers": "对每组 $n\\ge k\\ge4$ 和每个自然数阈值 $m$，询问是否存在恰用 $k$ 色的 $n$ 顶点图且其围长大于 $m$。",
+      "scope_and_credit": "Erdős 论文使用最大实际围长。Erdős Problems 第 626 题索引和固定 Lean 版本使用严格整数阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "$\\log n$ 在 $n\\ge k\\ge4$ 时为正，初始项对 atTop 无影响。Palomar 较宽的常数项除以 $\\log n$ 后也趋于零。",
+      "clause": "real-limit",
+      "conclusion": "两条序列有相同的收敛性。若收敛，式（1）给 $L\\ge c_1/\\log k>0$，印刷定理 1 给 $L\\le2/\\log(k-2)$。",
+      "definitions": "分子是转换为实数的整数阈值，Real.log 是自然对数。atTop 和实数邻域滤子给出通常的实数序列极限。",
+      "dependencies": "等价性用到加减趋零项保持同一极限以及尾段上下界传到极限。冻结目标的定义来自 Mathlib。",
+      "hypotheses": "式（1）的正下界和印刷定理 1 的有限上界适用于固定 $k$ 的尾段。差一项趋零，所以两界也约束阈值序列的候选极限。",
+      "nonvacuity": "相关尾段上的图类始终非空，实际围长最大值有限，归一化序列因此有确定含义。上下界约束极限的可能取值。",
+      "quantifiers": "先任取固定的 $k\\ge4$，再取可随 $k$ 变化的实数 $L$。Tendsto 按自然数顶点数的所有充分大项判定收敛。",
+      "scope_and_credit": "Palomar 存档 FCPalomar/Erdos626/Solution.lean 第 301–304 行证明 Erdos626.erdos_626.variants.erdos_upper。对每个 $k\\ge4$，阈值最终满足 $\\le 2\\log n/\\log(k-2)+1$。实际围长换算给出带 $+2$ 的上界。该证明限制上极限，Kostochka 界限制下极限，收敛需要两者相等。 [固定证明](https://github.com/PalomarArchive/VictorLiwentao--fc-palomar-proofs--a9817d9f1552/blob/2d98cec293e789475e9cf9372472c600ecb2c64b/FCPalomar/Erdos626/Solution.lean#L301-L304)",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97735f890eb7beb6e9cc856c75a39e5b93a5f15d4485947f6e1dcba6b145e6af",
+  "repository": "lean4human/L4H-20261216-093724-F5B2-FixedChromaticMaximumGirthLimit",
+  "reviewer_operation": "site-review-SGc-t2alvLfrd2gAXHr5E-aysmSrDhkWzJex-5WOSgk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 170 页先定义最大实际围长，再问其除以 $\\log n$ 后对每个整数 $k\\ge4$ 是否收敛。最大值有限且可达给出阈值恒等式，尾段相差 $1/\\log n$ 给出收敛的双向等价。式（1）和印刷定理 1 确保任何极限落在 $[c_1/\\log k,\\,2/\\log(k-2)]$，故实数存在量词涵盖正实数极限的语义。固定 Formal Conjectures 的 parts.i 给出同一阈值和极限陈述，正文留有 sorry。其 Kostochka 条目记录的阈值下界对每个 $\\varepsilon>0$ 最终为 $(1/(4\\log k)-\\varepsilon)\\log n$。管理回读与发布原请求的登记及引文一致。Erdős 引文的 original-conjecture 对应 1962 年的提问。Palomar 引文的 open-as-of 对应该版摘要于 2026 年 11 月 19 日所记载的开放状态，其证明范围为上界。两个上下界来源均适合作为背景，现有引文没有完整解答角色。主站标签为 graph-theory、combinatorics、research-paper、conjecture 和 erdos-problems，登记类别为 open-question。 [原文第 170 页](https://users.renyi.hu/~p_erdos/1962-10.pdf#page=1) · [Formal Conjectures 固定声明](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/626.lean#L74-L114) · [Palomar 第 1 版](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000004&version=1)",
+  "source_digest": "5811081a3138b450e1747b6953dcffaf2b19e9c5f2f70c8bfd033e9b0de825e0",
+  "target_id": "proposition"
+}

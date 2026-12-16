@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In Erdős's notation, the maximum actual girth is\n$$\ng_k(n)=\\max\\{\\operatorname{girth}(G): |V(G)|=n,\\ \\chi(G)=k\\}.\n$$",
+      "id": "maximum-girth",
+      "lean_fragment": "  let maxGirthThreshold (k n : ℕ) : ℕ :=\n    sSup {m : ℕ | ∃ G : SimpleGraph (Fin n),\n      G.chromaticNumber = k ∧ (m : ℕ∞) < G.egirth}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix an integer $k\\ge 4$. For each integer $n\\ge k$, consider finite simple undirected graphs on exactly $n$ vertices.",
+      "id": "fixed-chromatic-number",
+      "lean_fragment": "  ∀ k : ℕ, 4 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index and Lean use the largest integer threshold $m$ for which an $n$-vertex graph of chromatic number exactly $k$ has girth strictly greater than $m$. For $n\\ge k$, this threshold is $g_k(n)-1$. The two normalized sequences differ by $1/\\log n$, which tends to zero.",
+      "id": "threshold-shift",
+      "lean_fragment": "    sSup {m : ℕ | ∃ G : SimpleGraph (Fin n),\n      G.chromaticNumber = k ∧ (m : ℕ∞) < G.egirth}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $k\\ge 4$, does the real limit\n$$\n\\lim_{n\\to\\infty}\\frac{g_k(n)}{\\log n}\n$$\nexist?",
+      "id": "real-limit",
+      "lean_fragment": "  ∀ k : ℕ, 4 ≤ k →\n    ∃ L : ℝ,\n      Tendsto (fun n : ℕ ↦ (maxGirthThreshold k n : ℝ) / Real.log n) atTop (𝓝 L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d62d5b0d47e21a3e9a3e4f5d2ef0fd0d1ea20df1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition fixes the exact vertex count and chromatic number and states convergence to a real limit for each fixed chromatic number at least four. The strict integer threshold is one less than the maximum attainable girth. The normalized sequences have the same convergence behavior and limit.",
+      "credit": "Paul Erdős posed the conjecture in Mathematika in 1962 and stated the logarithmic bounds on page 170. The Formal Conjectures entry records Kostochka’s asymptotic lower bound. Wentao Li’s Palomar entry formalizes an eventual upper bound for the strict integer threshold.",
+      "motivation": "The maximum girth attainable at a fixed chromatic number grows on the order of the logarithm of the vertex count. Erdős asked whether each fixed chromatic number has a single leading constant.",
+      "statement": "In Erdős's notation, the maximum actual girth is\n$$\ng_k(n)=\\max\\{\\operatorname{girth}(G): |V(G)|=n,\\ \\chi(G)=k\\}.\n$$\nFor every fixed $k\\ge 4$, does the real limit\n$$\n\\lim_{n\\to\\infty}\\frac{g_k(n)}{\\log n}\n$$\nexist?\n\nEquation (1) and Theorem 1 on the same page give, for some constant $c_1>0$ and all sufficiently large $n$,\n$$\nc_1\\frac{\\log n}{\\log k}<g_k(n)\\le \\frac{2\\log n}{\\log(k-2)}+1.\n$$\nIf the limit exists, it therefore lies in the positive finite interval $[c_1/\\log k,\\ 2/\\log(k-2)]$.\n\nThe index and Lean use the largest integer threshold $m$ for which an $n$-vertex graph of chromatic number exactly $k$ has girth strictly greater than $m$. For $n\\ge k$, this threshold is $g_k(n)-1$. The two normalized sequences differ by $1/\\log n$, which tends to zero.",
+      "title": "Limit of the normalized maximum girth at fixed chromatic number (Erdős Problem 626)"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确了顶点数、恰好给定的色数以及实数收敛。每个至少为四的固定色数都有自己的收敛命题。严格整数阈值比最大实际围长少一，归一化后两者的收敛性和极限相同。",
+      "credit": "Paul Erdős 在 1962 年发表于 Mathematika 的论文第 170 页提出猜想并陈述对数级上下界。Formal Conjectures 记录了 Kostochka 的渐近下界。Wentao Li 在 Palomar 登记了严格整数阈值最终上界的形式化证明。",
+      "motivation": "固定色数后，恰有给定顶点数的图所能达到的最大围长按顶点数的对数增长。Erdős 问每个固定色数是否都有确定的对数首项常数。",
+      "statement": "用 Erdős 在原文中的记号表示最大实际围长\n$$\ng_k(n)=\\max\\{\\operatorname{girth}(G): |V(G)|=n,\\ \\chi(G)=k\\}.\n$$\n对每个固定的 $k\\ge 4$，实数极限\n$$\n\\lim_{n\\to\\infty}\\frac{g_k(n)}{\\log n}\n$$\n是否存在？\n\n由同页式（1）和定理 1，对某个常数 $c_1>0$ 以及充分大的 $n$ 有\n$$\nc_1\\frac{\\log n}{\\log k}<g_k(n)\\le \\frac{2\\log n}{\\log(k-2)}+1.\n$$\n因此，若极限存在，它属于正的有限区间 $[c_1/\\log k,\\ 2/\\log(k-2)]$。\n\n索引和 Lean 采用整数阈值，即存在恰有 $n$ 个顶点、色数恰为 $k$ 且围长严格大于 $m$ 的图时，所能取的最大整数 $m$。对 $n\\ge k$，这个阈值等于 $g_k(n)-1$。两种归一化序列相差 $1/\\log n$，趋于零。",
+      "title": "固定色数时最大围长的归一化极限（Erdős 第 626 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-093724-F5B2-FixedChromaticMaximumGirthLimit",
+  "review_scope": {
+    "boundary_cases": "当 $n<k$ 时合格图集合为空，且 $n=0,1$ 时 Lean 总函数仍有定义。对每个固定 $k$，这些项都是有限初始段。$n\\ge k\\ge4$ 时 $\\log n>0$。",
+    "correspondence": {
+      "conclusion": "Tendsto 在自然数 atTop 滤子上要求对每个固定 $k$ 收敛到某个实数 $L$。式（1）与印刷定理 1 给出候选极限的范围 $[c_1/\\log k,\\,2/\\log(k-2)]$，所以任何这样的极限严格为正。",
+      "correspondence": "对 $n\\ge k$，图类非空，最大实际围长可达。严格比较 $m<\\operatorname{girth}(G)$ 使最大可行 $m$ 等于 $g_k(n)-1$。归一化后相差 $1/\\log n\\to0$，故两者的收敛性及极限值相同。",
+      "definitions": "同页定义 “The lower girth of a graph is defined as the smallest integer $t$ so that our graph has a circuit of $t$ edges.” 原文的 $g_k(n)$ 是恰有 $n$ 个顶点且色数恰好为 $k$ 的图能达到的最大实际围长。Lean 用 SimpleGraph (Fin n) 表示同一类图，用 egirth 比较自然数阈值，再取这些阈值的上确界。",
+      "hypotheses": "色数为整数，原文 $k>3$ 恰由 Lean 的全称自然数及 $4\\le k$ 表达。每次固定 $k$ 后让自然数顶点数 $n$ 趋于无穷。色数等式保留原文的恰需 $k$ 色。",
+      "reviewer": "site-review-SGc-t2alvLfrd2gAXHr5E-aysmSrDhkWzJex-5WOSgk",
+      "scope": "冻结的是固定色数的第一问。第 170 页印刷定理 1 给实际围长上界 $2\\log n/\\log(k-2)+1$。Palomar 第 1 版对整数阈值给出同一右端，换成实际围长时常数项为 $+2$。该证明约束归一化序列的上极限。 [Palomar 固定条目](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000004&version=1)",
+      "source_statement": "逐字转录 Erdős（1962）印刷第 170 页定理 1 后的句子，公式以 TeX 转写。“It seems likely that for $k>3$ $$\\lim_{n\\to\\infty} g_k(n)/\\log n$$ exists, but I have not been able to prove this.” [固定页](https://users.renyi.hu/~p_erdos/1962-10.pdf#page=1)"
+    },
+    "dependencies": "目标只导入 Mathlib，使用简单图、色数、扩展围长、自然数上确界和实数极限。用 KaTeX 0.19.1 严格渲染，两种语言各通过 14 处题面公式和 13 处假设公式。",
+    "domains": "图为有限简单无向图。恰有 $n$ 个顶点的图可重标号到 Fin n，色数和围长在重标号下保持。色数恰为 $k\\ge4$ 时图必含环，egirth 为有限整数。",
+    "nonvacuity": "每个 $n\\ge k$ 均可由 $K_k$ 加 $n-k$ 个孤立顶点获得一个恰用 $k$ 色的图。固定有限顶点集只有有限多个简单图，所有合格图的围长属于 $[3,n]$，故极值均可达到。",
+    "preparer": "site-publication-d62d5b0d47e21a3e9a3e4f5d2ef0fd0d1ea20df1",
+    "reviewer": "site-review-SGc-t2alvLfrd2gAXHr5E-aysmSrDhkWzJex-5WOSgk",
+    "source_sha256": "5811081a3138b450e1747b6953dcffaf2b19e9c5f2f70c8bfd033e9b0de825e0",
+    "target_digest": "0581b96980deb7c7d32e294cc2d89d5b1dca6c14eb67681c8937ca0fb0056bbc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Mathematika 9 (1962), printed page 170, paragraph immediately after Theorem 1, beginning “It seems likely”. The same page gives the definition and equation (1).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the limit conjecture and gave the logarithmic bounds on printed page 170. The frozen Formal Conjectures entry states the conjecture and records Kostochka’s asymptotic lower bound. Palomar’s fixed entry records Wentao Li’s Lean proof of the threshold upper bound.",
+    "revision": "d62d5b0d47e21a3e9a3e4f5d2ef0fd0d1ea20df1",
+    "sha256": "5811081a3138b450e1747b6953dcffaf2b19e9c5f2f70c8bfd033e9b0de825e0"
+  },
+  "source_digest": "5811081a3138b450e1747b6953dcffaf2b19e9c5f2f70c8bfd033e9b0de825e0",
+  "sources": {
+    "README.md": {
+      "sha256": "5811081a3138b450e1747b6953dcffaf2b19e9c5f2f70c8bfd033e9b0de825e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology\n\n/--\nErdős Problem 626, fixed chromatic number. The largest integer strictly below an\nattainable girth is one less than the maximum actual girth for n ≥ k ≥ 4.\nThat difference vanishes after division by the natural logarithm of n.\n-/\ndef wishpool_target_prop : Prop :=\n  let maxGirthThreshold (k n : ℕ) : ℕ :=\n    sSup {m : ℕ | ∃ G : SimpleGraph (Fin n),\n      G.chromaticNumber = k ∧ (m : ℕ∞) < G.egirth}\n  ∀ k : ℕ, 4 ≤ k →\n    ∃ L : ℝ,\n      Tendsto (fun n : ℕ ↦ (maxGirthThreshold k n : ℝ) / Real.log n) atTop (𝓝 L)\n",
+    "state": "preparing",
+    "target_digest": "0581b96980deb7c7d32e294cc2d89d5b1dca6c14eb67681c8937ca0fb0056bbc"
+  },
+  "target_id": "proposition"
+}

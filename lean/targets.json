@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0581b96980deb7c7d32e294cc2d89d5b1dca6c14eb67681c8937ca0fb0056bbc",
-      "source": {
-        "revision": "d62d5b0d47e21a3e9a3e4f5d2ef0fd0d1ea20df1",
-        "path": "README.md",
-        "sha256": "5811081a3138b450e1747b6953dcffaf2b19e9c5f2f70c8bfd033e9b0de825e0",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Mathematika 9 (1962), printed page 170, paragraph immediately after Theorem 1, beginning “It seems likely”. The same page gives the definition and equation (1).",
-        "prior_credit": "Paul Erdős posed the limit conjecture and gave the logarithmic bounds on printed page 170. The frozen Formal Conjectures entry states the conjecture and records Kostochka’s asymptotic lower bound. Palomar’s fixed entry records Wentao Li’s Lean proof of the threshold upper bound."
-      },
       "reading": {
         "en": {
           "statement": "In Erdős's notation, the maximum actual girth is\n$$\ng_k(n)=\\max\\{\\operatorname{girth}(G): |V(G)|=n,\\ \\chi(G)=k\\}.\n$$\nFor every fixed $k\\ge 4$, does the real limit\n$$\n\\lim_{n\\to\\infty}\\frac{g_k(n)}{\\log n}\n$$\nexist?\n\nEquation (1) and Theorem 1 on the same page give, for some constant $c_1>0$ and all sufficiently large $n$,\n$$\nc_1\\frac{\\log n}{\\log k}<g_k(n)\\le \\frac{2\\log n}{\\log(k-2)}+1.\n$$\nIf the limit exists, it therefore lies in the positive finite interval $[c_1/\\log k,\\ 2/\\log(k-2)]$.\n\nThe index and Lean use the largest integer threshold $m$ for which an $n$-vertex graph of chromatic number exactly $k$ has girth strictly greater than $m$. For $n\\ge k$, this threshold is $g_k(n)-1$. The two normalized sequences differ by $1/\\log n$, which tends to zero.",
@@ -35,7 +23,43 @@
           "title": "固定色数时最大围长的归一化极限（Erdős 第 626 题）",
           "value": "证明或反例可以判定固定色数的图是否具有唯一的最大围长对数首项常数。Lean 目标明确了色数、顶点数和收敛命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "当 $n<k$ 时合格图集合为空，且 $n=0,1$ 时 Lean 总函数仍有定义。对每个固定 $k$，这些项都是有限初始段。$n\\ge k\\ge4$ 时 $\\log n>0$。",
+        "correspondence": {
+          "conclusion": "Tendsto 在自然数 atTop 滤子上要求对每个固定 $k$ 收敛到某个实数 $L$。式（1）与印刷定理 1 给出候选极限的范围 $[c_1/\\log k,\\,2/\\log(k-2)]$，所以任何这样的极限严格为正。",
+          "correspondence": "对 $n\\ge k$，图类非空，最大实际围长可达。严格比较 $m<\\operatorname{girth}(G)$ 使最大可行 $m$ 等于 $g_k(n)-1$。归一化后相差 $1/\\log n\\to0$，故两者的收敛性及极限值相同。",
+          "definitions": "同页定义 “The lower girth of a graph is defined as the smallest integer $t$ so that our graph has a circuit of $t$ edges.” 原文的 $g_k(n)$ 是恰有 $n$ 个顶点且色数恰好为 $k$ 的图能达到的最大实际围长。Lean 用 SimpleGraph (Fin n) 表示同一类图，用 egirth 比较自然数阈值，再取这些阈值的上确界。",
+          "hypotheses": "色数为整数，原文 $k>3$ 恰由 Lean 的全称自然数及 $4\\le k$ 表达。每次固定 $k$ 后让自然数顶点数 $n$ 趋于无穷。色数等式保留原文的恰需 $k$ 色。",
+          "reviewer": "site-review-SGc-t2alvLfrd2gAXHr5E-aysmSrDhkWzJex-5WOSgk",
+          "scope": "冻结的是固定色数的第一问。第 170 页印刷定理 1 给实际围长上界 $2\\log n/\\log(k-2)+1$。Palomar 第 1 版对整数阈值给出同一右端，换成实际围长时常数项为 $+2$。该证明约束归一化序列的上极限。 [Palomar 固定条目](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-19-000004&version=1)",
+          "source_statement": "逐字转录 Erdős（1962）印刷第 170 页定理 1 后的句子，公式以 TeX 转写。“It seems likely that for $k>3$ $$\\lim_{n\\to\\infty} g_k(n)/\\log n$$ exists, but I have not been able to prove this.” [固定页](https://users.renyi.hu/~p_erdos/1962-10.pdf#page=1)"
+        },
+        "dependencies": "目标只导入 Mathlib，使用简单图、色数、扩展围长、自然数上确界和实数极限。用 KaTeX 0.19.1 严格渲染，两种语言各通过 14 处题面公式和 13 处假设公式。",
+        "domains": "图为有限简单无向图。恰有 $n$ 个顶点的图可重标号到 Fin n，色数和围长在重标号下保持。色数恰为 $k\\ge4$ 时图必含环，egirth 为有限整数。",
+        "evidence": {
+          "audit_sha256": "6ecb37372e4edecd069619aef8b72a595c52a7007bc2b17be9abef5abeb56e4f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97735f890eb7beb6e9cc856c75a39e5b93a5f15d4485947f6e1dcba6b145e6af"
+        },
+        "nonvacuity": "每个 $n\\ge k$ 均可由 $K_k$ 加 $n-k$ 个孤立顶点获得一个恰用 $k$ 色的图。固定有限顶点集只有有限多个简单图，所有合格图的围长属于 $[3,n]$，故极值均可达到。",
+        "preparer": "site-publication-d62d5b0d47e21a3e9a3e4f5d2ef0fd0d1ea20df1",
+        "reviewer": "site-review-SGc-t2alvLfrd2gAXHr5E-aysmSrDhkWzJex-5WOSgk",
+        "source_sha256": "5811081a3138b450e1747b6953dcffaf2b19e9c5f2f70c8bfd033e9b0de825e0",
+        "target_digest": "0581b96980deb7c7d32e294cc2d89d5b1dca6c14eb67681c8937ca0fb0056bbc"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Mathematika 9 (1962), printed page 170, paragraph immediately after Theorem 1, beginning “It seems likely”. The same page gives the definition and equation (1).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the limit conjecture and gave the logarithmic bounds on printed page 170. The frozen Formal Conjectures entry states the conjecture and records Kostochka’s asymptotic lower bound. Palomar’s fixed entry records Wentao Li’s Lean proof of the threshold upper bound.",
+        "revision": "d62d5b0d47e21a3e9a3e4f5d2ef0fd0d1ea20df1",
+        "sha256": "5811081a3138b450e1747b6953dcffaf2b19e9c5f2f70c8bfd033e9b0de825e0"
+      },
+      "state": "ready",
+      "target_digest": "0581b96980deb7c7d32e294cc2d89d5b1dca6c14eb67681c8937ca0fb0056bbc"
     }
   }
 }
